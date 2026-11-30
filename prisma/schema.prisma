@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -11,14 +11,31 @@ model Jogador {
   id         Int         @id @default(autoincrement())
   nome       String
   email      String      @unique
+  senhaHash  String?
+  bio        String      @default("") @db.VarChar(500)
+  avatar     String?     @db.MediumText
+  plataforma String      @default("")
+  jogoFavorito String    @default("")
+  criadoEm   DateTime    @default(now())
   avaliacoes Avaliacao[]
+  sessoes    Sessao[]
+}
+
+model Sessao {
+  tokenHash String   @id @db.Char(64)
+  jogadorId Int
+  expiraEm  DateTime
+  jogador   Jogador  @relation(fields: [jogadorId], references: [id], onDelete: Cascade)
+
+  @@index([jogadorId])
+  @@index([expiraEm])
 }
 
 model Avaliacao {
   id         Int     @id @default(autoincrement())
   jogo       String
   nota       Int
-  comentario String
+  comentario String  @db.Text
   jogadorId  Int
   jogador    Jogador @relation(fields: [jogadorId], references: [id])
 }

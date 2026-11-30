@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Catalogo de Jogos - Entrega Final",
-    "description": "Execute em ordem no Collection Runner. Cria dados exclusivos e remove os registros ao final.",
+    "description": "Execute em ordem com cookies habilitados. Cadastro cria uma sessao; requisicoes de escrita usam essa sessao.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -32,7 +32,7 @@
         "url": "{{baseUrl}}/jogadores",
         "body": {
           "mode": "raw",
-          "raw": "{\"nome\": \"  Ana  \", \"email\": \"  demo-{{$guid}}@exemplo.com  \"}",
+          "raw": "{\"nome\":\"  Ana  \",\"email\":\"  demo-{{$guid}}@exemplo.com  \",\"senha\":\"Senha-de-teste-2026!\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -67,7 +67,7 @@
         "url": "{{baseUrl}}/avaliacoes",
         "body": {
           "mode": "raw",
-          "raw": "{\"jogo\": \"  Minecraft  \", \"nota\": 9, \"comentario\": \"  Muito bom!  \", \"jogadorId\": \"{{jogadorId}}\"}",
+          "raw": "{\"jogo\":\"  Minecraft  \",\"nota\":9,\"comentario\":\"  Muito bom!  \",\"jogadorId\":\"{{jogadorId}}\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -180,7 +180,7 @@
         "url": "{{baseUrl}}/jogadores/{{jogadorId}}",
         "body": {
           "mode": "raw",
-          "raw": "{\"nome\": \"Ana Silva\", \"email\": \"demo-{{$guid}}@exemplo.com\"}",
+          "raw": "{\"nome\":\"Ana Silva\",\"email\":\"demo-{{$guid}}@exemplo.com\",\"senhaAtual\":\"Senha-de-teste-2026!\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -213,7 +213,7 @@
         "url": "{{baseUrl}}/avaliacoes/{{avaliacaoId}}",
         "body": {
           "mode": "raw",
-          "raw": "{\"jogo\": \"Minecraft\", \"nota\": 10, \"comentario\": \"Excelente!\", \"jogadorId\": \"{{jogadorId}}\"}",
+          "raw": "{\"jogo\":\"Minecraft\",\"nota\":10,\"comentario\":\"Excelente!\",\"jogadorId\":\"{{jogadorId}}\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -265,7 +265,7 @@
         "url": "{{baseUrl}}/avaliacoes",
         "body": {
           "mode": "raw",
-          "raw": "{\"jogo\": \"Minecraft\", \"nota\": 11, \"comentario\": \"Teste\", \"jogadorId\": \"{{jogadorId}}\"}",
+          "raw": "{\"jogo\":\"Minecraft\",\"nota\":11,\"comentario\":\"Teste\",\"jogadorId\":\"{{jogadorId}}\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -298,7 +298,7 @@
         "url": "{{baseUrl}}/jogadores",
         "body": {
           "mode": "raw",
-          "raw": "{\"nome\": \"   \", \"email\": \"teste@exemplo.com\"}",
+          "raw": "{\"nome\":\"   \",\"email\":\"teste@exemplo.com\",\"senha\":\"Senha-de-teste-2026!\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -322,8 +322,22 @@
       "name": "12 - Erro ID fracionario",
       "request": {
         "method": "DELETE",
-        "header": [],
-        "url": "{{baseUrl}}/jogadores/1.5"
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/jogadores/1.5",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"senhaAtual\":\"Senha-de-teste-2026!\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
       },
       "event": [
         {
@@ -341,8 +355,22 @@
       "name": "13 - Erro conflito de relacionamento",
       "request": {
         "method": "DELETE",
-        "header": [],
-        "url": "{{baseUrl}}/jogadores/{{jogadorId}}"
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/jogadores/{{jogadorId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"senhaAtual\":\"Senha-de-teste-2026!\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
       },
       "event": [
         {
@@ -360,7 +388,12 @@
       "name": "14 - Excluir avaliacao",
       "request": {
         "method": "DELETE",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "url": "{{baseUrl}}/avaliacoes/{{avaliacaoId}}"
       },
       "event": [
@@ -399,8 +432,22 @@
       "name": "16 - Excluir jogador",
       "request": {
         "method": "DELETE",
-        "header": [],
-        "url": "{{baseUrl}}/jogadores/{{jogadorId}}"
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/jogadores/{{jogadorId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"senhaAtual\":\"Senha-de-teste-2026!\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
       },
       "event": [
         {

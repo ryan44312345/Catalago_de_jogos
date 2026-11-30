@@ -17,6 +17,7 @@ function validarDados(campos) {
       } else {
         if (typeof body[campo] !== 'string' || !body[campo].trim()) return falhar(campo + ' é obrigatório e deve ser um texto não vazio.');
         body[campo] = body[campo].trim();
+        if (body[campo].length > (campo === 'comentario' ? 10000 : 191)) return falhar(campo + ' excede o limite de caracteres.');
       }
     }
     if (body.email !== undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return falhar('Email inválido.');

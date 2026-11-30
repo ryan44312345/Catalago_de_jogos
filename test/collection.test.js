@@ -11,6 +11,7 @@ test('Collection: CRUD, sanitizacao, relacionamentos e erros HTTP', async () => 
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const variables = new Map([['baseUrl', `http://127.0.0.1:${server.address().port}`]]);
+  let cookie = '';
   const interpolate = value => value.replace(/\{\{([^}]+)\}\}/g, (_, key) => {
     if (key === '$guid') return randomUUID();
     assert.ok(variables.has(key), `Variavel ausente: ${key}`);
@@ -21,9 +22,10 @@ test('Collection: CRUD, sanitizacao, relacionamentos e erros HTTP', async () => 
       const request = item.request;
       const response = await fetch(interpolate(request.url), {
         method: request.method,
-        headers: Object.fromEntries(request.header.map(h => [h.key, h.value])),
+        headers: { ...Object.fromEntries(request.header.map(h => [h.key, h.value])), ...(cookie ? { Cookie: cookie } : {}) },
         body: request.body ? interpolate(request.body.raw) : undefined
       });
+      if (response.headers.get('set-cookie')) cookie = response.headers.get('set-cookie').split(';')[0];
       const text = await response.text();
       const pm = {
         test: (name, fn) => { fn(); console.log(`${item.name}: ${name}`); },

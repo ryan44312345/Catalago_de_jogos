@@ -1,13 +1,15 @@
 const validarId = require('../middlewares/validarId');
-const { validarJogador } = require('../middlewares/validarDados');
+const { autenticar } = require('../auth');
+const authController = require('../controllers/authController');
+const { limiteCadastro, limiteLogin } = require('./authRoutes');
 const router = require('express').Router();
 const controller = require('../controllers/jogadorController');
 
-router.post('/jogadores', validarJogador, controller.criar);
+router.post('/jogadores', limiteCadastro, authController.cadastro);
 router.get('/jogadores', controller.listar);
 router.get('/jogadores/:id', validarId, controller.buscarPorId);
-router.put('/jogadores/:id', validarId, validarJogador, controller.atualizar);
-router.patch('/jogadores/:id', validarId, validarJogador, controller.atualizar);
-router.delete('/jogadores/:id', validarId, controller.apagar);
+router.put('/jogadores/:id', autenticar, limiteLogin, validarId, authController.perfil);
+router.patch('/jogadores/:id', autenticar, limiteLogin, validarId, authController.perfil);
+router.delete('/jogadores/:id', autenticar, limiteLogin, validarId, controller.apagar);
 
 module.exports = router;

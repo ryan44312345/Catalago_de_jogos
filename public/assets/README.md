@@ -1,0 +1,14 @@
+# Assets
+
+- `silkscreen.ttf`: Silkscreen Regular, fonte de Jason Kottke distribuída pelo Google Fonts. Origem: https://github.com/google/fonts/tree/main/ofl/silkscreen. Licença: `OFL-silkscreen.txt`.
+- `console.png`: ilustração original produzida com a ferramenta integrada `image_gen`, fundo transparente. Não representa produto oficial.
+- `worlds.png`: atlas de quatro cenários originais, produzido com `image_gen`; cada quadrante é usado como ilustração decorativa, não como capa oficial do jogo.
+- `favicon.svg`: geometria vetorial criada no projeto.
+
+## Prompt de console.png
+
+Use case: stylized-concept. Asset type: transparent PNG hero illustration for a Brazilian retro videogame review catalog website. Create ONE original handheld game console, lovingly drawn in crisp low-resolution pixel art, chunky stair-stepped dark navy outlines, blue cobalt and royal blue shell, warm ivory faceplate, bright lime green LCD screen with a little pixel star icon, red round A/B buttons, dark charcoal directional pad, small speaker holes. Three quarter perspective tilted slightly clockwise, entire console fully visible, isolated on genuinely transparent background. High craft 16-bit era sprite, limited palette, pixel clusters and small dithering details, absolutely no smooth vector look, no glow, no lettering, no logos, no watermark, no background scene. Wide landscape asset composition with console filling image, transparent margin 6%. Inspiration is vintage printed videogame manuals; keep proportions charming and chunky. This is a single decorative image asset, not a website screenshot.
+
+## Prompt de worlds.png
+
+Use case stylized-concept. Create a SINGLE landscape 1536x1024 PNG texture atlas of four distinct ORIGINAL 16-bit pixel-art game world illustrations in a perfectly regular 2 by 2 grid, exactly equal quadrants with no gap, no frame, no text, no letters, no watermark. The four quadrants are independent landscape compositions used as decorative covers for game reviews. TOP LEFT: bright daytime voxel-like grassy hill, blocky trees, bright blue sky and a small river, earthy greens and blue. TOP RIGHT: charming cozy pixel farm at golden hour, red-roof barn, crops and a little fence, mint green and peach. BOTTOM LEFT: mysterious dark blue subterranean forest, glowing teal mushrooms, tiny pale moon and intricate blue gothic arches, atmospheric but crisp pixel art. BOTTOM RIGHT: abstract science fiction test chamber with a glowing orange portal at left and blue portal at right, white tiled walls and dark navy floor, graphic geometric composition. Detailed and beautiful retro pixel clusters, no characters, no copying any existing game's art. Crisp pixel edges, limited colors per scene. Fill every quadrant edge to edge. These are polished landscape illustrations, never website UI.

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e4">
+  <meta name="description" content="Seu próximo jogo começa com uma boa indicação. Explore avaliações e compartilhe suas descobertas no Catálogo de Jogos.">
+  <title>Catálogo de Jogos — Aperte o play</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/silkscreen.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/conta.css">
+  <script src="/client.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Catálogo de Jogos, início"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M6 2h20v4h4v16h-8v-4H10v4H2V6h4z" fill="currentColor"/><path d="M8 7h4v3h3v4h-3v3H8v-3H5v-4h3z" fill="#f5f0e4"/><path d="M21 7h4v4h-4zm-4 6h4v4h-4z" fill="#f5f0e4"/></svg><span>CATÁLOGO<br>DE JOGOS</span></a>
+      <nav aria-label="Navegação principal"><a class="nav-link active" href="#catalogo" data-view="avaliacoes">Explorar</a><a class="nav-link" href="#catalogo" data-view="jogadores">Jogadores</a><a class="nav-link about-link" href="#sobre">Sobre o projeto</a></nav>
+      <div class="account-nav" id="account-nav"><a class="login-link" href="/entrar">Entrar</a><a class="button button-small button-blue" href="/criar-conta">Criar conta</a></div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">CATÁLOGO<br>DE JOGOS<span class="title-dot" aria-hidden="true">.</span></h1>
+          <p>Boas histórias. Novas fases.<br>Seu próximo jogo começa por aqui.</p>
+          <a class="button button-blue" href="#catalogo" data-view="avaliacoes">Explorar avaliações <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10v3H3zm2 4h6v3H5zm2 4h2v2H7z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="pixel-trail trail-blue"></div>
+          <img src="/assets/console.png" width="1536" height="1024" alt="" fetchpriority="high">
+          <span class="art-label">MAIS UMA FASE?</span>
+          <div class="pixel-trail trail-red"></div>
+        </div>
+        <div class="hero-note"><span class="pixel-star" aria-hidden="true"></span> Feito por quem gosta de jogar.</div>
+      </section>
+
+      <div class="community-strip" aria-label="Resumo da comunidade">
+        <p>O JOGO É MELHOR<br><strong>QUANDO A GENTE COMPARTILHA.</strong></p>
+        <div class="community-stats"><span><strong id="total-jogos">—</strong> jogos avaliados</span><span><strong id="total-avaliacoes">—</strong> avaliações</span><span><strong id="total-jogadores">—</strong> jogadores</span></div>
+        <span class="checker" aria-hidden="true"></span>
+      </div>
+
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+        <div class="section-heading"><div><h2 id="catalog-title">Dê o play nas opiniões.</h2><p id="catalog-description">Descubra jogos pelos olhos de quem já jogou.</p></div><button class="button button-red" id="primary-create" data-action="nova-avaliacao"><span aria-hidden="true">+</span> Nova avaliação</button></div>
+        <div class="catalog-toolbar">
+          <div class="view-switch" role="group" aria-label="Conteúdo do catálogo"><button class="view-button selected" data-view="avaliacoes" aria-pressed="true">Avaliações <span id="review-count">0</span></button><button class="view-button" data-view="jogadores" aria-pressed="false">Jogadores <span id="player-count">0</span></button></div>
+          <div class="catalog-filters"><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="sr-only">Buscar no catálogo</span><input id="search" type="search" placeholder="Buscar jogo ou jogador…" maxlength="191" autocomplete="off"></label><label class="sort-field"><span class="sr-only">Ordenar resultados</span><select id="sort"><option value="recentes">Mais recentes</option><option value="nota">Maior nota</option><option value="nome">A–Z</option></select></label></div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">Carregando o catálogo…</p>
+        <div id="catalog-content" class="catalog-grid" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </section>
+
+      <section id="sobre" class="about-section" aria-labelledby="about-title"><div class="about-symbol" aria-hidden="true">PLAY<br>AGAIN.</div><div><h2 id="about-title">De jogador para jogador.</h2><p>Um espaço para registrar as partidas que ficaram na memória, descobrir novos favoritos e compartilhar o que vale a pena jogar.</p><p class="project-credit">Projeto de Linguagem de Programação<br>Ryan Lucas Souza Santos & Eike Ignacio Trench<br>IFSP · Câmpus Caraguatatuba</p></div><span class="checker" aria-hidden="true"></span></section>
+    </main>
+    <footer class="site-footer"><a href="#" class="footer-brand">CATÁLOGO DE JOGOS</a><span>Feito com código e alguns pixels.</span><a href="#catalogo">Voltar ao catálogo</a></footer>
+  </div>
+
+  <dialog id="editor-dialog" aria-labelledby="editor-title"><form id="editor-form"><div class="dialog-heading"><h2 id="editor-title">Nova avaliação</h2><button type="button" class="icon-button" data-action="fechar-dialog" aria-label="Fechar formulário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="dialog-intro" id="editor-intro"></p><div id="editor-fields"></div><p id="form-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="button button-outline" data-action="fechar-dialog">Cancelar</button><button type="submit" class="button button-blue" id="save-button">Salvar avaliação</button></div></form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-heading"><h2 id="delete-title">Excluir registro?</h2><button class="icon-button" data-action="cancelar-exclusao" aria-label="Cancelar exclusão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p id="delete-description"></p><p id="delete-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="button button-outline" data-action="cancelar-exclusao">Manter registro</button><button class="button button-red" id="confirm-delete">Excluir</button></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

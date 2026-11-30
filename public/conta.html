@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e4">
+  <title>Sua conta — Catálogo de Jogos</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/conta.css">
+  <script src="/client.js" defer></script>
+  <script src="/conta.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conta-content">Pular para o conteúdo</a>
+  <div class="page-shell">
+    <header class="site-header"><a href="/" class="brand"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M6 2h20v4h4v16h-8v-4H10v4H2V6h4z" fill="currentColor"/><path d="M8 7h4v3h3v4h-3v3H8v-3H5v-4h3z" fill="#f5f0e4"/></svg><span>CATÁLOGO<br>DE JOGOS</span></a><nav aria-label="Navegação principal"><a class="nav-link" href="/#catalogo">Explorar jogos</a></nav><div class="account-nav" id="account-nav"></div></header>
+    <main id="conta-content">
+      <p id="page-loading" class="page-loading" role="status">Carregando sua conta…</p>
+      <div id="page-error" class="empty-state" role="alert" hidden><h1>Uma pausa na conexão.</h1><p id="page-error-text"></p><button class="button button-blue" id="retry-account">Tentar novamente</button></div>
+      <section id="auth-page" class="auth-layout" hidden>
+        <div class="auth-story"><h1 id="auth-display">SUA PRÓXIMA<br>FASE COMEÇA<br>AQUI<span>.</span></h1><p>Guarde suas opiniões, encontre novos favoritos<br>e mostre seu lado jogador.</p><img src="/assets/console.png" alt="" width="1536" height="1024"><span class="checker" aria-hidden="true"></span></div>
+        <div class="auth-panel">
+          <h2 id="auth-title">Bom ter você de volta.</h2><p id="auth-description">Entre para continuar sua partida.</p>
+          <form id="auth-form">
+            <label class="form-field" id="signup-name" hidden>Seu nome<input name="nome" autocomplete="name" maxlength="191" placeholder="Como podemos chamar você?"></label>
+            <label class="form-field">Email<input name="email" type="email" required maxlength="191" autocomplete="email" placeholder="voce@exemplo.com"></label>
+            <label class="form-field">Senha<span class="password-field"><input id="auth-password" name="senha" type="password" required maxlength="128" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="password-toggle" data-toggle-password="auth-password" aria-pressed="false">Mostrar</button></span><small id="signup-password-help" hidden>Use de 10 a 128 caracteres. Uma frase longa funciona bem.</small></label>
+            <label class="form-field" id="signup-confirm" hidden>Confirme a senha<input name="confirmacao" type="password" maxlength="128" autocomplete="new-password" placeholder="Digite a senha novamente"></label>
+            <p class="form-error" id="auth-error" role="alert" hidden></p>
+            <button type="submit" class="button button-blue auth-submit" id="auth-submit">Entrar na conta</button>
+          </form>
+          <p class="auth-switch" id="auth-switch">Ainda não tem conta? <a href="/criar-conta">Criar minha conta</a></p>
+          <p class="account-privacy">Seu email é privado. Seu nome, foto e bio aparecem para a comunidade.</p>
+        </div>
+      </section>
+
+      <section id="profile-page" class="profile-page" hidden aria-labelledby="profile-title">
+        <div class="profile-heading"><div><h1 id="profile-title">Seu perfil. Seu jeito de jogar.</h1><p>Deixe a comunidade conhecer o jogador por trás das opiniões.</p></div><a href="/#catalogo" class="button button-outline">Voltar ao catálogo</a></div>
+        <div class="profile-layout">
+          <aside class="profile-summary"><div id="profile-avatar"></div><h2 id="profile-name"></h2><p id="profile-bio"></p><dl><div><dt>Avaliações</dt><dd id="profile-review-count">—</dd></div><div><dt>Na comunidade desde</dt><dd id="profile-since">—</dd></div></dl><a href="/#catalogo">Explorar as avaliações</a></aside>
+          <div class="profile-settings">
+            <form id="profile-form" class="settings-block">
+              <h2>Perfil público</h2><p>Estas informações ficam visíveis para outros jogadores.</p>
+              <div class="photo-controls"><label class="button button-outline photo-label">Escolher foto<input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="logout-button" id="remove-avatar">Remover foto</button><small>PNG, JPEG ou WebP. Até 5 MB.<br>A foto será recortada em formato quadrado.</small></div>
+              <p id="avatar-status" class="field-status" role="status"></p>
+              <label class="form-field">Nome de exibição<input name="nome" maxlength="191" autocomplete="name" required></label>
+              <label class="form-field">Bio<textarea name="bio" maxlength="500" rows="4" placeholder="Que tipo de jogo faz você perder a noção do tempo?"></textarea><small><span id="bio-count">0</span>/500 caracteres</small></label>
+              <div class="profile-fields-row"><label class="form-field">Plataforma favorita<select name="plataforma"><option value="">Prefiro não informar</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Mobile</option><option>Retrô</option><option>Outras</option></select></label><label class="form-field">Jogo favorito<input name="jogoFavorito" maxlength="191" placeholder="Aquele que você sempre volta a jogar"></label></div>
+              <p id="profile-error" class="form-error" role="alert" hidden></p><p id="profile-success" class="form-success" role="status" hidden></p>
+              <button type="submit" class="button button-blue">Salvar perfil</button>
+            </form>
+            <form id="email-form" class="settings-block"><h2>Email de acesso</h2><p>Seu email não é exibido no catálogo. Confirme sua senha para alterá-lo.</p><label class="form-field">Email<input name="email" type="email" required maxlength="191" autocomplete="email"></label><label class="form-field">Senha atual<input name="senhaAtual" type="password" required maxlength="128" autocomplete="current-password"></label><p id="email-error" class="form-error" role="alert" hidden></p><p id="email-success" class="form-success" role="status" hidden></p><button class="button button-outline" type="submit">Atualizar email</button></form>
+            <form id="password-form" class="settings-block"><h2>Trocar senha</h2><p>Ao trocar a senha, suas outras sessões serão encerradas.</p><label class="form-field">Senha atual<input name="senhaAtual" type="password" required maxlength="128" autocomplete="current-password"></label><label class="form-field">Nova senha<input name="novaSenha" type="password" required minlength="10" maxlength="128" autocomplete="new-password"><small>Entre 10 e 128 caracteres.</small></label><label class="form-field">Confirme a nova senha<input name="confirmacao" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><p id="password-error" class="form-error" role="alert" hidden></p><p id="password-success" class="form-success" role="status" hidden></p><button class="button button-outline" type="submit">Salvar nova senha</button></form>
+            <section class="settings-block danger-zone"><h2>Excluir minha conta</h2><p>Exclua primeiro suas avaliações no catálogo. A exclusão da conta é permanente.</p><button type="button" class="button button-outline" id="open-delete-account">Excluir conta</button></section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a href="/" class="footer-brand">CATÁLOGO DE JOGOS</a><span>Feito com código e alguns pixels.</span></footer>
+  </div>
+  <dialog id="account-delete-dialog" aria-labelledby="account-delete-title"><form id="account-delete-form"><h2 id="account-delete-title">Encerrar esta partida?</h2><p class="dialog-intro">Sua conta será excluída permanentemente. Digite a senha para confirmar.</p><label class="form-field">Senha atual<input name="senhaAtual" type="password" required maxlength="128" autocomplete="current-password"></label><p id="account-delete-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="button button-outline" id="cancel-delete-account">Manter minha conta</button><button type="submit" class="button button-red">Excluir definitivamente</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
